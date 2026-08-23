@@ -1,0 +1,24 @@
+{
+  "name": "focusly",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Focusly 番茄时钟 - 专注学习打卡工具",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "axios": "^1.19.0",
+    "echarts": "^6.1.0",
+    "vue": "^3.5.41"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.8",
+    "vite": "^5.4.21"
+  }
+}

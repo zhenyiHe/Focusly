@@ -1,0 +1,18 @@
+# 依赖目录
+node_modules/
+
+# 构建产物
+dist/
+
+# 本地环境变量（含真实 Mock 地址，不入库）
+.env
+.env.local
+
+# 项目级 npm 缓存（解决系统缓存目录权限问题）
+.npm-cache/
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

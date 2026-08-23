@@ -1,0 +1,181 @@
+/* ============================================
+   全局样式：设计变量 + 基础重置 + 页面骨架 + 响应式断点
+   风格：极简、清新、轻量化学生风格
+   断点体系：桌面 > 850px / 平板 ≤ 850px / 手机 ≤ 640px
+   ============================================ */
+
+/* ---- 设计变量（需求 1）：颜色 / 边框 / 阴影 / 圆角 / 过渡 ---- */
+:root {
+  /* 品牌色 */
+  --color-primary: #4f7cff;       /* 主色：清新蓝（专注模式） */
+  --color-primary-light: #e8eeff; /* 主色浅底（徽标 / 高亮） */
+  --color-rest: #2fb47c;          /* 休息模式色：清新绿（同明度体系） */
+  --color-rest-light: #e2f5ec;
+
+  /* 中性色 */
+  --color-text: #2c3e50;          /* 正文 */
+  --color-text-sub: #8a94a6;      /* 次要文字 */
+  --color-done: #b8c0cc;          /* 已完成置灰 */
+  --color-bg: #f6f8fb;            /* 页面背景 */
+  --color-card: #ffffff;          /* 卡片背景 */
+
+  /* 功能色 */
+  --color-danger: #e5484d;        /* 危险操作（删除 / 清空） */
+  --color-danger-light: #fdecec;  /* 危险浅底（hover） */
+  --color-warn: #a16207;          /* 提醒色（离线横幅文字） */
+  --color-warn-light: #fdf3d3;    /* 提醒浅底（离线横幅背景） */
+
+  /* 边框（统一收编组件内散落的硬编码色） */
+  --color-border: #dfe5ee;        /* 输入框 / 描边按钮 */
+  --color-border-light: #e8edf5;  /* 列表项浅边框 */
+  --color-track: #e6ebf5;         /* 进度环轨道底色 */
+  --color-seg-bg: #eef1f7;        /* 分段控件底色 */
+  --color-hover-bg: #fafbfe;      /* 列表项 hover 底色 */
+
+  /* 圆角档位 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* 阴影档位 */
+  --shadow-card: 0 2px 12px rgba(46, 63, 87, 0.06);
+  --shadow-btn: 0 4px 12px rgba(46, 63, 87, 0.14);
+  --shadow-modal: 0 12px 40px rgba(15, 23, 42, 0.18);
+
+  /* 过渡时长 */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.2s ease;
+
+  /* 布局间距 */
+  --gap-page: 20px;               /* 页面级区块间距 */
+  --gap-card: 14px;               /* 卡片内部元素间距 */
+}
+
+/* ---- 基础重置 ---- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 全局防横向滚动：任何元素不超出视口宽度（需求 7 兜底） */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  /* 系统字体栈：零外部字体请求（需求 12），加快首屏 */
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- 页面骨架：最大宽度居中，Flex 纵向排列 ---- */
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-page);
+}
+
+/* ---- 头部功能区 ---- */
+.app-header {
+  text-align: center;
+  padding: 8px 0;
+}
+
+.app-title {
+  font-size: 28px;
+  color: var(--color-primary);
+  letter-spacing: 2px;
+}
+
+.app-subtitle {
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+/* ---- 主内容区：桌面双栏行的容器 ---- */
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-page);
+}
+
+/* 双栏行（计时+进度 / 图表+指标）：桌面栅格，窄屏堆叠 */
+.row {
+  display: grid;
+  gap: var(--gap-page);
+  align-items: stretch; /* 等高拉伸，卡片底边对齐 */
+}
+
+/* ---- 无障碍：偏好减少动画（需求 11）----
+ * 用户系统开启"减少动态效果"后，压平所有过渡与动画：
+ * 前庭障碍用户不会被弹窗缩放 / hover 位移干扰 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================
+   响应式断点
+   ============================================
+   断点选择依据（为什么是 850 / 640）：
+   - 850px：内容区最大宽 960px - 页面内边距后，统计行
+     "图表 1fr + 指标卡 230px" 双栏并存需要约 850px 才
+     互不挤压（图表剩不到 400px 时柱状图已不可读、指标卡
+     数字开始换行）。此断点解决"窄屏双栏互相挤压"问题。
+   - 640px：主流手机横屏（~667px）以下的竖屏区间，
+     三组双栏（含任务表单|列表内部双栏）在该宽度下每栏
+     已不足 300px。此断点解决"全部主要区域收单列 +
+     触摸目标 ≥ 44px"问题。
+   - 850~640px 的平板区间刻意保留"计时+进度"双栏：
+     768px 下两栏各约 360px 仍充裕，提前收单列浪费平板横宽。
+   各组件的断点规则写在自身 scoped style 中（就近维护），
+   此处只承担页面骨架级（内边距 / 标题 / 行间距）的降级。
+   ============================================ */
+
+/* ---- 平板（≤ 850px）：页面骨架收窄，组件级双栏按需降级 ---- */
+@media (max-width: 850px) {
+  .app {
+    padding: 20px 14px;
+  }
+  .app-title {
+    font-size: 24px;
+  }
+}
+
+/* ---- 手机（≤ 640px）：页面骨架紧凑化（组件双栏已各自收单列） ---- */
+@media (max-width: 640px) {
+  .app {
+    padding: 16px 12px;
+    gap: 16px;
+  }
+  .app-title {
+    font-size: 22px;
+    letter-spacing: 1px;
+  }
+  .app-subtitle {
+    font-size: 12px;
+  }
+  .app-main {
+    gap: 16px;
+  }
+  .row {
+    gap: 16px;
+  }
+}
